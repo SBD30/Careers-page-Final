@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers @ CleverTap — Find Your Niche in the Agentic Era</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --orange: #FF4718;
+  --lime: #D4FF00;
+  --dark: #080808;
+  --card: #111111;
+  --card2: #161616;
+  --border: #222222;
+  --muted: #555;
+  --white: #F2F2ED;
+  --violet: #8B5CF6;
+  --pink: #FF2D78;
+  --cyan: #00E5FF;
+}
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: none; }
+
+/* ─── CURSOR ─── */
+#cur { position:fixed;width:12px;height:12px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:exclusion;transition:width .2s,height .2s,background .2s; }
+#cur-trail { position:fixed;width:36px;height:36px;border:1.5px solid rgba(212,255,0,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s; }
+body.cursor-hover #cur { width:6px;height:6px; }
+body.cursor-hover #cur-trail { width:52px;height:52px;border-color:rgba(255,71,24,.5); }
+
+/* ─── PROGRESS ─── */
+#progress { position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--lime),var(--violet));z-index:999;width:0%;transition:width .08s linear; }
+
+/* ─── NAV ─── */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:16px 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(28px) saturate(1.8);
+  background:rgba(8,8,8,.82);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled { padding:12px 52px; }
+.logo { display:flex;align-items:center; }
+.logo svg { height:26px;width:auto; }
+.nav-links { display:flex;gap:24px;align-items:center; }
+.nav-links a { font-size:13px;color:var(--muted);font-weight:500;transition:color .2s;position:relative; }
+.nav-links a::after { content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s; }
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { transform:scaleX(1); }
+.nav-pill { background:var(--lime);color:#000 !important;font-weight:700 !important;padding:9px 20px;border-radius:100px;font-size:13px !important;transition:transform .2s,box-shadow .2s !important; }
+.nav-pill::after { display:none !important; }
+.nav-pill:hover { transform:scale(1.04) !important;box-shadow:0 8px 24px rgba(212,255,0,.35) !important; }
+
+/* ─── HERO ─── */
+.hero { position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden; }
+#heroCanvas { position:absolute;inset:0;width:100%;height:100%;opacity:.55; }
+.hero-inner { position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:0 64px;padding-top:100px;width:100%; }
+.hero-content { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:64px; }
+.preheader { font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#444;font-weight:600;margin-bottom:16px; }
+.badge {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,71,24,.1);border:1px solid rgba(255,71,24,.3);
+  color:var(--orange);padding:5px 16px 5px 10px;
+  border-radius:100px;font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;width:fit-content;
+}
+.badge-dot { width:7px;height:7px;background:var(--orange);border-radius:50%;animation:bdot 2s infinite; }
+@keyframes bdot { 0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35} }
+.hero-h1 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(52px,6vw,92px);
+  font-weight:800;line-height:.9;letter-spacing:-4px;margin-bottom:28px;
+}
+.h1-lime { color:var(--lime); }
+.h1-outline { -webkit-text-stroke:2px var(--white);color:transparent; }
+.hero-sub { font-size:17px;color:#777;max-width:420px;margin-bottom:32px;line-height:1.78; }
+
+/* CTzen pill */
+.ctzen-pill {
+  display:inline-flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:100px;padding:8px 20px 8px 8px;margin-bottom:36px;width:fit-content;
+}
+.ctzen-avs { display:flex; }
+.ctzen-av {
+  width:30px;height:30px;border-radius:50%;border:2px solid var(--dark);
+  margin-right:-9px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:var(--dark);flex-shrink:0;
+}
+.av1{background:var(--orange)}.av2{background:var(--lime)}.av3{background:var(--violet)}.av4{background:var(--cyan);color:#000}
+.ctzen-pill span { font-size:13px;font-weight:600;color:#aaa; }
+.ctzen-pill strong { color:var(--lime); }
+
+.hero-btns { display:flex;gap:14px;flex-wrap:wrap; }
+.btn {
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 30px;border-radius:100px;
+  font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:700;
+  transition:all .3s;position:relative;overflow:hidden;border:none;
+}
+.btn-solid { background:var(--orange);color:#fff; }
+.btn-solid:hover { box-shadow:0 0 0 4px rgba(255,71,24,.2),0 16px 40px rgba(255,71,24,.4); }
+.btn-ghost { border:1.5px solid var(--border);color:var(--white);background:transparent; }
+.btn-ghost:hover { border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05); }
+.btn-lime { background:var(--lime);color:#000; }
+.btn-lime:hover { box-shadow:0 0 0 4px rgba(212,255,0,.2),0 16px 40px rgba(212,255,0,.35); }
+.btn-icon { transition:transform .25s;display:inline-block; }
+.btn:hover .btn-icon { transform:translateX(5px); }
+
+/* ─── HERO STAT GRID (6 cards) ─── */
+.hero-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.hstat {
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:22px 24px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
+}
+.hstat:hover { border-color:rgba(255,255,255,.12);transform:translateY(-4px); }
+.hstat .glow { position:absolute;width:90px;height:90px;border-radius:50%;filter:blur(36px);opacity:.25;top:-16px;right:-16px;pointer-events:none;transition:opacity .3s; }
+.hstat:hover .glow { opacity:.4; }
+.hstat-n {
+  font-family:'Bricolage Grotesque',sans-serif;font-size:36px;font-weight:800;
+  line-height:1;margin-bottom:4px;letter-spacing:-2px;
+}
+.hstat-l { font-size:11.5px;color:#555;line-height:1.4; }
+.hs1 .hstat-n{color:var(--lime)}.hs1 .glow{background:var(--lime)}
+.hs2 .hstat-n{color:var(--orange)}.hs2 .glow{background:var(--orange)}
+.hs3 .hstat-n{color:var(--violet)}.hs3 .glow{background:var(--violet)}
+.hs4 .hstat-n{color:var(--pink)}.hs4 .glow{background:var(--pink)}
+.hs5 .hstat-n{color:var(--cyan)}.hs5 .glow{background:var(--cyan)}
+.hs6 .hstat-n{color:#FFD700}.hs6 .glow{background:#FFD700}
+
+/* ─── TICKER ─── */
+.ticker { border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card);padding:13px 0;overflow:hidden; }
+.ticker-inner { display:flex;animation:tick 35s linear infinite;width:max-content; }
+.ticker:hover .ticker-inner { animation-play-state:paused; }
+@keyframes tick { to{transform:translateX(-50%)} }
+.tick-item {
+  display:flex;align-items:center;gap:14px;padding:0 28px;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:11.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:#3a3a3a;
+  white-space:nowrap;transition:color .2s;
+}
+.ticker:hover .tick-item { color:#666; }
+.tick-sep { color:var(--orange); }
+
+/* ─── WRAP / SECTION ─── */
+.wrap { max-width:1380px;margin:0 auto;padding:0 64px; }
+.section { padding:108px 0; }
+.sec-eyebrow { font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:800;margin-bottom:14px; }
+.sec-title {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(36px,4vw,58px);font-weight:800;
+  letter-spacing:-2.5px;line-height:1.02;margin-bottom:16px;
+}
+.sec-body { font-size:16px;color:#666;max-width:520px;line-height:1.8; }
+
+/* ─── VALUES ─── */
+.pilots-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;gap:40px; }
+.pilots-acronym {
+  display:flex;gap:8px;flex-shrink:0;
+}
+.p-letter {
+  width:52px;height:52px;border-radius:14px;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;
+  color:#333;transition:all .3s;cursor:default;
+}
+.p-letter.active { border-color:var(--orange);color:var(--orange);background:rgba(255,71,24,.08); }
+
+.values-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:24px;overflow:hidden; }
+.val-card {
+  background:var(--card);padding:38px 32px;position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.val-card:hover { background:#151515; }
+.val-glyph {
+  position:absolute;right:16px;top:10px;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:72px;font-weight:800;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.04);
+  line-height:1;transition:all .35s;pointer-events:none;
+}
+.val-card:hover .val-glyph { -webkit-text-stroke-color:rgba(255,71,24,.18);transform:scale(1.05); }
+.val-ico {
+  width:44px;height:44px;border-radius:13px;
+  background:rgba(255,71,24,.07);border:1px solid rgba(255,71,24,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:20px;
+  transition:all .3s;
+}
+.val-card:hover .val-ico { background:rgba(255,71,24,.14);transform:scale(1.1) rotate(-5deg); }
+.val-title { font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800;margin-bottom:10px;letter-spacing:-.3px; }
+.val-desc { font-size:13px;color:#666;line-height:1.68; }
+.val-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--lime));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1); }
+.val-card:hover::after { transform:scaleX(1); }
+
+/* ─── PERKS ─── */
+.perks-band { background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+.perks-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px; }
+.perk-card {
+  background:var(--dark);border:1px solid var(--border);border-radius:20px;padding:28px 22px;
+  position:relative;overflow:hidden;
+  transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s;
+  group:hover;
+}
+.perk-card::before { content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(212,255,0,.04),transparent 60%);opacity:0;transition:opacity .3s; }
+.perk-card:hover { transform:translateY(-10px) scale(1.02);border-color:rgba(212,255,0,.25); }
+.perk-card:hover::before { opacity:1; }
+.perk-ico { font-size:32px;margin-bottom:16px;display:block;transition:transform .3s; }
+.perk-card:hover .perk-ico { transform:scale(1.15) rotate(-5deg); }
+.perk-t { font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;margin-bottom:8px; }
+.perk-d { font-size:12.5px;color:#555;line-height:1.65; }
+.perk-tag { display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--lime);background:rgba(212,255,0,.07);padding:3px 10px;border-radius:100px; }
+
+/* ─── PHOTO WALL ─── */
+.photo-section { overflow:hidden; }
+.photo-wall {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:230px;
+  gap:10px;
+  margin-top:52px;
+}
+.pw-item { border-radius:16px;overflow:hidden;position:relative; }
+.pw-item.tall { grid-row:span 2; }
+.pw-item.wide { grid-column:span 2; }
+.pw-img {
+  width:100%;height:100%;
+  background:var(--card);border:1.5px dashed #252525;border-radius:16px;
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,background .3s;
+}
+.pw-img:hover { border-color:rgba(255,71,24,.35);background:#141414; }
+.pw-img::before {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 36%,#1e1e1e 22%,transparent 22%),
+             linear-gradient(180deg,transparent 52%,#1a1a1a 52%);
+}
+.pw-item.wide .pw-img::before {
+  background:
+    radial-gradient(circle at 18% 38%,#1e1e1e 13%,transparent 13%),
+    radial-gradient(circle at 36% 35%,#1e1e1e 11%,transparent 11%),
+    radial-gradient(circle at 54% 37%,#1e1e1e 12%,transparent 12%),
+    linear-gradient(180deg,transparent 55%,#1a1a1a 55%);
+}
+.pw-item.tall .pw-img::before {
+  background:
+    radial-gradient(circle at 50% 28%,#1e1e1e 18%,transparent 18%),
+    radial-gradient(circle at 50% 58%,#1e1e1e 16%,transparent 16%),
+    linear-gradient(180deg,transparent 78%,#1a1a1a 78%);
+}
+.pw-overlay { position:absolute;bottom:0;left:0;right:0;padding:16px 18px;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent);opacity:0;transition:opacity .3s; }
+.pw-img:hover .pw-overlay { opacity:1; }
+.pw-label { font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800; }
+.pw-sub { font-size:11px;color:#888;margin-top:2px; }
+.pw-badge { position:absolute;top:14px;left:14px;background:rgba(0,0,0,.7);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666;backdrop-filter:blur(8px); }
+.pw-count { position:absolute;top:12px;right:12px;background:rgba(255,71,24,.85);border-radius:100px;padding:4px 10px;font-size:10px;font-weight:800;color:#fff;opacity:0;transition:opacity .3s; }
+.pw-img:hover .pw-count { opacity:1; }
+
+/* ─── BELONGING ─── */
+.belonging-band { background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+.belonging-inner { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center; }
+.orbit-wrap { position:relative;width:360px;height:360px;flex-shrink:0; }
+.orbit-ring { position:absolute;border-radius:50%;border:1px dashed;top:50%;left:50%;transform:translate(-50%,-50%); }
+.or1 { width:340px;height:340px;border-color:rgba(255,71,24,.12); }
+.or2 { width:250px;height:250px;border-color:rgba(212,255,0,.1); }
+.or3 { width:160px;height:160px;border-color:rgba(139,92,246,.12); }
+.orbit-center { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;background:rgba(255,71,24,.08);border:1px solid rgba(255,71,24,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px; }
+.orbit-planet {
+  position:absolute;top:50%;left:50%;width:36px;height:36px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:var(--dark);
+  transform-origin:0 0;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+.belonging-text p { font-size:15.5px;color:#777;line-height:1.85;margin-bottom:18px; }
+.belonging-vision { margin-top:24px;background:rgba(212,255,0,.04);border:1px solid rgba(212,255,0,.12);border-radius:14px;padding:20px 24px;font-size:14px;color:#999;line-height:1.7; }
+.belonging-vision strong { color:var(--lime); }
+.dei-tags { display:flex;flex-wrap:wrap;gap:8px;margin-top:20px; }
+.dei-tag { font-size:11.5px;padding:5px 14px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#888;font-weight:500; }
+
+/* ─── GLASSDOOR / QUOTES ─── */
+.rated-grid { display:grid;grid-template-columns:260px 1fr;gap:52px;margin-top:60px; }
+.gd-box { background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px 30px;text-align:center;position:sticky;top:100px; }
+.gd-score { font-family:'Bricolage Grotesque',sans-serif;font-size:76px;font-weight:800;letter-spacing:-4px;line-height:1;color:var(--lime); }
+.gd-stars { font-size:20px;letter-spacing:3px;color:#FFD700;margin:6px 0; }
+.gd-lbl { font-size:11px;color:#444;letter-spacing:.08em;text-transform:uppercase; }
+.gd-pills { display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center; }
+.gd-pill { font-size:11px;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:4px 12px;border-radius:100px;color:#777; }
+
+.quotes-col { display:flex;flex-direction:column;gap:16px; }
+.q-card {
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:26px 28px;position:relative;
+  transition:border-color .3s,transform .3s;
+  cursor:default;
+}
+.q-card:hover { border-color:rgba(255,71,24,.22);transform:translateX(6px); }
+.q-mark { font-family:'Bricolage Grotesque',sans-serif;font-size:52px;font-weight:800;color:rgba(255,71,24,.12);line-height:.7;margin-bottom:12px; }
+.q-text { font-size:14.5px;color:#ccc;line-height:1.72;font-style:italic;margin-bottom:14px; }
+.q-author { font-size:11.5px;color:#444;font-weight:600;letter-spacing:.03em; }
+.q-author span { color:var(--orange); }
+
+/* G2 BADGES */
+.g2-row { display:flex;gap:12px;flex-wrap:wrap;margin-top:48px; }
+.g2-badge { background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;transition:border-color .3s,transform .3s; }
+.g2-badge:hover { border-color:rgba(255,71,24,.28);transform:translateY(-3px); }
+.g2-ico { width:34px;height:34px;border-radius:9px;background:rgba(255,71,24,.1);display:flex;align-items:center;justify-content:center;font-size:16px; }
+.g2-t { font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800; }
+.g2-s { font-size:10.5px;color:#444;margin-top:1px; }
+
+/* ─── TESTIMONIALS ─── */
+.testi-stage {
+  background:var(--card);border:1px solid var(--border);border-radius:26px;
+  padding:48px 52px 40px;margin-top:64px;position:relative;overflow:hidden;
+}
+.testi-stage::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% -10%,rgba(255,71,24,.05),transparent 50%);pointer-events:none; }
+.testi-track { position:relative;min-height:210px; }
+.testi-card { display:none;animation:fadeUp .45s ease both; }
+.testi-card.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none} }
+.testi-qmark { font-family:'Bricolage Grotesque',sans-serif;font-size:86px;font-weight:800;color:rgba(255,71,24,.12);line-height:.58;margin-bottom:16px;display:block; }
+.testi-quote { font-size:18px;line-height:1.68;color:#ccc;font-style:italic;margin-bottom:26px;max-width:700px; }
+.testi-person { display:flex;align-items:center;gap:16px; }
+.testi-av { width:50px;height:50px;border-radius:50%;background:#1a1a1a;border:1.5px dashed #2a2a2a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center; }
+.testi-av svg { width:100%;height:100%;padding:7px;opacity:.2; }
+.testi-av-add { position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,71,24,.82);color:#fff;font-size:16px;font-weight:800;opacity:0;transition:opacity .25s; }
+.testi-av:hover .testi-av-add { opacity:1; }
+.testi-name { font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.2px; }
+.testi-role { font-size:12.5px;color:#555;margin-top:2px; }
+.testi-tenure { font-size:11px;color:var(--orange);margin-top:4px;font-weight:700; }
+.testi-ctrls { display:flex;align-items:center;justify-content:space-between;margin-top:36px;padding-top:26px;border-top:1px solid var(--border); }
+.testi-dots { display:flex;gap:7px; }
+.tdot { width:8px;height:8px;border-radius:100px;background:var(--border);transition:all .3s;cursor:pointer; }
+.tdot.on { width:28px;background:var(--orange); }
+.testi-arrows { display:flex;gap:10px; }
+.tarrow { width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--white);font-size:16px;transition:all .25s; }
+.tarrow:hover { background:var(--orange);border-color:var(--orange); }
+.testi-thumbs { display:flex;gap:12px;margin-top:28px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px; }
+.testi-thumbs::-webkit-scrollbar { display:none; }
+.thumb-chip { display:flex;align-items:center;gap:11px;background:var(--dark);border:1.5px solid var(--border);border-radius:100px;padding:7px 16px 7px 7px;cursor:pointer;transition:all .25s;flex-shrink:0; }
+.thumb-chip:hover,.thumb-chip.on { border-color:var(--orange);background:rgba(255,71,24,.06); }
+.thumb-chip.on .tchip-dot { background:var(--orange); }
+.tchip-av { width:30px;height:30px;border-radius:50%;background:#1a1a1a;border:1px dashed #333;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+.tchip-av svg { width:100%;height:100%;padding:4px;opacity:.2; }
+.tchip-name { font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:800;white-space:nowrap; }
+.tchip-role { font-size:10.5px;color:#555;white-space:nowrap; }
+.tchip-dot { width:6px;height:6px;border-radius:50%;background:var(--border);margin-left:4px;flex-shrink:0;transition:background .25s; }
+
+/* ─── LOCATIONS ─── */
+.loc-band { background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+.loc-grid { display:flex;flex-wrap:wrap;gap:12px;margin-top:52px; }
+.loc-chip {
+  display:flex;align-items:center;gap:10px;
+  background:var(--dark);border:1.5px solid var(--border);
+  border-radius:100px;padding:10px 22px;
+  font-size:14px;font-weight:600;
+  transition:all .28s;cursor:default;position:relative;overflow:hidden;
+}
+.loc-chip::before { content:'';position:absolute;inset:0;background:rgba(255,71,24,.06);transform:scaleX(0);transform-origin:left;transition:transform .3s; }
+.loc-chip:hover { border-color:rgba(255,71,24,.4);color:var(--white); }
+.loc-chip:hover::before { transform:scaleX(1); }
+.loc-dot { width:7px;height:7px;border-radius:50%;background:#2a2a2a;flex-shrink:0;transition:background .28s; }
+.loc-chip:hover .loc-dot { background:var(--orange); }
+.loc-chip span { position:relative;z-index:1; }
+
+/* ─── QUIZ ─── */
+.quiz-wrap {
+  background:var(--card);border:1px solid var(--border);border-radius:26px;
+  padding:52px 56px;margin-top:64px;position:relative;overflow:hidden;
+}
+.quiz-wrap::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(212,255,0,.03),transparent 55%);pointer-events:none; }
+.quiz-prog { display:flex;gap:6px;margin-bottom:32px; }
+.qpstep { height:3px;flex:1;background:var(--border);border-radius:2px;transition:background .4s; }
+.qpstep.done { background:var(--orange); }
+.quiz-title { font-family:'Bricolage Grotesque',sans-serif;font-size:27px;font-weight:800;letter-spacing:-.8px;margin-bottom:6px; }
+.quiz-sub { font-size:14px;color:#555;margin-bottom:32px; }
+.quiz-opts { display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px; }
+.q-opt {
+  padding:11px 22px;border-radius:100px;border:1.5px solid var(--border);background:transparent;
+  font-family:'Instrument Sans',sans-serif;font-size:13.5px;font-weight:600;color:#777;
+  transition:all .22s;
+}
+.q-opt:hover { border-color:#444;color:var(--white); }
+.q-opt.selected { background:var(--orange);border-color:var(--orange);color:#fff; }
+.quiz-result { display:none;background:rgba(212,255,0,.04);border:1px solid rgba(212,255,0,.18);border-radius:14px;padding:24px 28px; }
+.quiz-result.show { display:block;animation:fadeUp .4s ease both; }
+.qr-eyebrow { font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);font-weight:800;margin-bottom:8px; }
+.qr-role { font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;letter-spacing:-.5px; }
+.qr-desc { font-size:13.5px;color:#777;margin-top:8px;line-height:1.65; }
+
+/* ─── ROLES ─── */
+.filter-bar { display:flex;gap:9px;flex-wrap:wrap;margin:44px 0 24px; }
+.f-btn { padding:8px 20px;border-radius:100px;border:1.5px solid var(--border);background:transparent;color:#666;font-family:'Instrument Sans',sans-serif;font-size:12.5px;font-weight:600;transition:all .2s; }
+.f-btn:hover { border-color:#444;color:var(--white); }
+.f-btn.on { background:var(--orange);border-color:var(--orange);color:#fff; }
+.roles-list { display:flex;flex-direction:column;gap:8px; }
+.role-row {
+  background:var(--card);border:1.5px solid var(--border);border-radius:14px;
+  padding:24px 30px;display:flex;align-items:center;justify-content:space-between;
+  transition:all .25s;animation:rowIn .4s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes rowIn { from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none} }
+.role-row:hover { border-color:rgba(255,71,24,.3);background:#131313;transform:translateX(5px); }
+.role-t { font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px; }
+.role-chips { display:flex;gap:7px;flex-wrap:wrap; }
+.chip { font-size:11px;padding:3px 11px;border-radius:100px;font-weight:700; }
+.chip-dept { background:rgba(255,71,24,.1);color:var(--orange); }
+.chip-loc { background:rgba(212,255,0,.07);color:var(--lime); }
+.chip-type { background:rgba(255,255,255,.05);color:#555; }
+.role-arr { width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;transition:all .25s; }
+.role-row:hover .role-arr { background:var(--orange);border-color:var(--orange);transform:rotate(-45deg); }
+
+/* ─── HIRE STEPS ─── */
+.hire-steps { margin-top:60px; }
+.hire-step { display:grid;grid-template-columns:56px 1fr;gap:0;position:relative; }
+.hire-step:not(:last-child)::after { content:'';position:absolute;left:27px;top:52px;bottom:0;width:1px;background:linear-gradient(180deg,rgba(255,71,24,.3),transparent);transform:none; }
+.hire-num-col { display:flex;flex-direction:column;align-items:center;padding-top:2px; }
+.hire-num {
+  width:44px;height:44px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--orange);
+  position:relative;z-index:1;flex-shrink:0;
+  transition:all .3s;
+}
+.hire-step:hover .hire-num { background:rgba(255,71,24,.1);border-color:rgba(255,71,24,.5);transform:scale(1.08); }
+.hire-content { padding:0 0 44px 28px; }
+.hire-title { font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px;transition:color .3s; }
+.hire-step:hover .hire-title { color:var(--orange); }
+.hire-desc { font-size:15px;color:#666;line-height:1.72;max-width:560px; }
+
+/* ─── TALENT BAND ─── */
+.talent-band {
+  text-align:center;padding:108px 64px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--dark),#0a0a09);
+}
+.talent-band::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(212,255,0,.05),transparent 65%);pointer-events:none; }
+.talent-form { display:flex;gap:10px;max-width:440px;margin:32px auto 0; }
+.talent-input {
+  flex:1;background:var(--card);border:1.5px solid var(--border);
+  border-radius:100px;padding:13px 22px;
+  font-family:'Instrument Sans',sans-serif;font-size:14px;color:var(--white);
+  outline:none;transition:border-color .25s;
+}
+.talent-input::placeholder { color:#333; }
+.talent-input:focus { border-color:rgba(212,255,0,.3); }
+
+/* ─── COMMUNITY ─── */
+.comm-grid { display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:60px; }
+.comm-cards { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+.comm-card {
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 20px;
+  transition:transform .3s,border-color .3s;
+}
+.comm-card:hover { transform:translateY(-6px);border-color:rgba(255,71,24,.18); }
+.comm-card:nth-child(2) { margin-top:20px; }
+.comm-card:nth-child(4) { margin-top:-20px; }
+.comm-ico { font-size:26px;margin-bottom:12px; }
+.comm-t { font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;margin-bottom:6px; }
+.comm-d { font-size:12.5px;color:#555;line-height:1.6; }
+.comm-text p { font-size:16px;color:#777;line-height:1.82;margin-bottom:18px; }
+
+/* ─── FINAL CTA ─── */
+.cta-band { text-align:center;padding:124px 64px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--dark),#0c0c09); }
+.cta-glow { position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(212,255,0,.055),transparent 62%);pointer-events:none; }
+.cta-band .sec-title { font-size:clamp(44px,5.2vw,76px);max-width:860px;margin:0 auto 18px; }
+.cta-band .sec-body { margin:0 auto 48px;text-align:center;max-width:520px; }
+.cta-btns { display:flex;gap:14px;justify-content:center;flex-wrap:wrap; }
+
+/* ─── FOOTER ─── */
+footer { border-top:1px solid var(--border);padding:26px 64px;display:flex;align-items:center;justify-content:space-between;background:var(--card); }
+footer p { font-size:12.5px;color:#333; }
+.f-links { display:flex;gap:22px; }
+.f-links a { font-size:12.5px;color:#333;transition:color .2s; }
+.f-links a:hover { color:var(--white); }
+
+/* ─── SCROLL REVEAL ─── */
+.sr { opacity:0;transform:translateY(32px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1); }
+.sr.in { opacity:1;transform:none; }
+.sr.d1{transition-delay:.08s}.sr.d2{transition-delay:.16s}.sr.d3{transition-delay:.24s}.sr.d4{transition-delay:.32s}
+
+/* ─── INTERACTIVE: SPOTLIGHT CARD ─── */
+.spotlight { --x:50%;--y:50%; }
+.spotlight::after { content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(200px circle at var(--x) var(--y),rgba(255,71,24,.08),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none; }
+.spotlight:hover::after { opacity:1; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .hero-stats { grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:900px){
+  nav { padding:14px 20px; }
+  .nav-links { display:none; }
+  .hero-content { grid-template-columns:1fr; }
+  .hero-stats { grid-template-columns:repeat(2,1fr); }
+  .hero-inner { padding:0 24px;padding-top:90px; }
+  .wrap { padding:0 24px; }
+  .section { padding:72px 0; }
+  .values-grid { grid-template-columns:1fr 1fr; }
+  .perks-grid { grid-template-columns:1fr 1fr; }
+  .photo-wall { grid-template-columns:1fr 1fr;grid-auto-rows:160px; }
+  .pw-item.tall { grid-row:span 1; }
+  .belonging-inner,.rated-grid,.comm-grid { grid-template-columns:1fr; }
+  .orbit-wrap { display:none; }
+  .quiz-wrap { padding:32px 24px; }
+  .talent-band,.cta-band { padding:72px 24px; }
+  footer { flex-direction:column;gap:12px;padding:20px;text-align:center; }
+  .testi-stage { padding:32px 22px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cur"></div>
+<div id="cur-trail"></div>
+
+<!-- ══ NAV ══ -->
+<nav id="mainNav">
+  <a href="#" class="logo" aria-label="CleverTap">
+    <svg viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 2C10.7 2 4 8.7 4 17C4 25.3 10.7 32 19 32L19 28.5C12.7 28.5 7.5 23.3 7.5 17C7.5 10.7 12.7 5.5 19 5.5L19 2Z" fill="#E8423A"/>
+      <path d="M19 2L19 5.5C20.5 5.5 21.9 5.7 23.2 6.1L24.5 2.8C22.8 2.3 21 2 19 2Z" fill="#E8423A"/>
+      <path d="M19 32L19 28.5C20.5 28.5 21.9 28.3 23.2 27.9L24.5 31.2C22.8 31.7 21 32 19 32Z" fill="#E8423A"/>
+      <text x="34" y="25.5" font-family="'Bricolage Grotesque','Arial Black',sans-serif" font-weight="800" font-size="18.5" fill="#F2F2ED" letter-spacing="-0.2">CleverTap</text>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="#values">Values</a>
+    <a href="#perks">Perks</a>
+    <a href="#life">Life</a>
+    <a href="#belonging">Belonging</a>
+    <a href="#process">How We Hire</a>
+    <a href="#roles" class="nav-pill">See Open Roles ↗</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div>
+        <p class="preheader">Built on data. Grounded in people.</p>
+        <div class="badge"><span class="badge-dot"></span>Actively hiring globally</div>
+        <h1 class="hero-h1">
+          Find your<br>
+          <span class="h1-lime">niche</span> in<br>
+          the <span class="h1-outline">agentic</span><br>
+          <span style="color:var(--orange)">era.</span>
+        </h1>
+        <p class="hero-sub">Join the team creating more thoughtful, personalized, and human experiences at scale — for 9 billion people every single month.</p>
+        <div class="ctzen-pill">
+          <div class="ctzen-avs">
+            <div class="ctzen-av av1">A</div>
+            <div class="ctzen-av av2">K</div>
+            <div class="ctzen-av av3">R</div>
+            <div class="ctzen-av av4">+</div>
+          </div>
+          <span>Join <strong>550+ CTzens</strong> at CleverTap</span>
+        </div>
+        <div class="hero-btns">
+          <a href="#roles" class="btn btn-solid" data-mag>See open roles <span class="btn-icon">→</span></a>
+          <a href="#quiz" class="btn btn-ghost" data-mag>Find my fit <span class="btn-icon">✦</span></a>
+        </div>
+      </div>
+      <!-- 6 hero stats replacing old 4 -->
+      <div class="hero-stats">
+        <div class="hstat hs1 spotlight" data-tilt>
+          <div class="glow"></div>
+          <div class="hstat-n"><span class="count-num" data-target="550" data-suffix="+">0</span></div>
+          <div class="hstat-l">CTzens worldwide</div>
+        </div>
+        <div class="hstat hs2 spotlight" data-tilt>
+          <div class="glow"></div>
+          <div class="hstat-n"><span class="count-num" data-target="10" data-suffix="+">0</span></div>
+          <div class="hstat-l">Offices around the world</div>
+        </div>
+        <div class="hstat hs3 spotlight" data-tilt>
+          <div class="glow"></div>
+          <div class="hstat-n"><span class="count-num" data-target="9" data-suffix="Bn+">0</span></div>
+          <div class="hstat-l">Users engaged monthly</div>
+        </div>
+        <div class="hstat hs4 spotlight" data-tilt>
+          <div class="glow"></div>
+          <div class="hstat-n"><span class="count-num" data-target="17" data-suffix="Bn+">0</span></div>
+          <div class="hstat-l">Interactions daily</div>
+        </div>
+        <div class="hstat hs5 spotlight" data-tilt>
+          <div class="glow"></div>
+          <div class="hstat-n"><span class="count-num" data-target="36" data-suffix="Bn+">0</span></div>
+          <div class="hstat-l">Notifications sent daily</div>
+        </div>
+        <div class="hstat hs6 spotlight" data-tilt>
+          <div class="glow"></div>
+          <div class="hstat-n"><span class="count-num" data-target="30" data-suffix="+">0</span></div>
+          <div class="hstat-l">Countries serviced</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- ══ VALUES ══ -->
+<div class="section" id="values">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">How we work — P.I.L.O.T.S</div>
+    <div class="pilots-header">
+      <div>
+        <h2 class="sec-title sr d1">Six rules we<br><span style="color:var(--lime)">actually</span> live by.</h2>
+        <p class="sec-body sr d2">Not poster-on-the-wall stuff. These principles shape every hire, every decision, every line of code we ship.</p>
+      </div>
+      <div class="pilots-acronym sr d3" id="pilotsAcronym">
+        <div class="p-letter active" data-idx="0">P</div>
+        <div class="p-letter" data-idx="1">I</div>
+        <div class="p-letter" data-idx="2">L</div>
+        <div class="p-letter" data-idx="3">O</div>
+        <div class="p-letter" data-idx="4">T</div>
+        <div class="p-letter" data-idx="5">S</div>
+      </div>
+    </div>
+    <div class="values-grid sr d3">
+      <div class="val-card spotlight" data-val-idx="0"><div class="val-glyph">P</div><div class="val-ico">🧭</div><div class="val-title">Act from First Principles</div><div class="val-desc">Challenge assumptions relentlessly. Build solutions from scratch — not from templates, industry playbooks, or what the competition does. If you can't explain the why, rethink it.</div></div>
+      <div class="val-card spotlight" data-val-idx="1"><div class="val-glyph">I</div><div class="val-ico">⚡</div><div class="val-title">Be Urgent, Take Initiative</div><div class="val-desc">Move fast with intention. See a gap? Fill it. Don't wait for permission. We celebrate the people who act before they're asked — because that's how real progress happens.</div></div>
+      <div class="val-card spotlight" data-val-idx="2"><div class="val-glyph">L</div><div class="val-ico">📚</div><div class="val-title">Be Humble, Seek to Learn</div><div class="val-desc">Stay curious, always. The best idea in the room might come from the newest person in it. Ego is the enemy of growth — check it at the door and stay a student.</div></div>
+      <div class="val-card spotlight" data-val-idx="3"><div class="val-glyph">O</div><div class="val-ico">🎯</div><div class="val-title">Take Ownership of Outcomes</div><div class="val-desc">You don't hand off and disappear. You ship, you measure, you own the result end-to-end. Accountability isn't a burden here — it's what makes the work meaningful.</div></div>
+      <div class="val-card spotlight" data-val-idx="4"><div class="val-glyph">T</div><div class="val-ico">🤝</div><div class="val-title">Help Out, We Achieve Together</div><div class="val-desc">Individual brilliance multiplied by team support. Your win is our win. We cover for each other, mentor each other, and celebrate each other — because no one ships alone.</div></div>
+      <div class="val-card spotlight" data-val-idx="5"><div class="val-glyph">S</div><div class="val-ico">🗣️</div><div class="val-title">Speak Up, Then Fully Commit</div><div class="val-desc">Disagree loudly, then align completely. Say what you think in the room — not in the hallway after. Once the call is made, we move as one with zero half-measures.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PERKS ══ -->
+<div class="perks-band" id="perks">
+  <div class="wrap section">
+    <div class="sec-eyebrow sr">Built to support your best work</div>
+    <h2 class="sec-title sr d1">More than a paycheck.<br><span style="color:var(--lime)">A commitment to you.</span></h2>
+    <p class="sec-body sr d2">Your growth, your health, your future — not just your deliverables. Here's what that looks like in practice.</p>
+    <div class="perks-grid sr d3">
+      <div class="perk-card spotlight"><span class="perk-ico">🚀</span><div class="perk-t">Growth & Mentorship</div><div class="perk-d">Fast-track career growth with direct access to senior leaders. Multiple promotion cycles per year — merit, not tenure.</div><span class="perk-tag">Career</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">🧠</span><div class="perk-t">Learning Budget</div><div class="perk-d">Annual stipend for courses, certifications, conferences, and books. Whatever sharpens your edge — we fund it.</div><span class="perk-tag">Development</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">📈</span><div class="perk-t">Employee Stock Options</div><div class="perk-d">Real equity in a company building the future of customer engagement. Your upside is real, not theoretical.</div><span class="perk-tag">Equity</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">✈️</span><div class="perk-t">Relocation Assistance</div><div class="perk-d">Move to where the opportunity is. We provide seamless relocation support — logistics, housing, and more.</div><span class="perk-tag">Mobility</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">🏖️</span><div class="perk-t">24 Days Paid Leave</div><div class="perk-d">Rest is productive. Take the time you need. We trust you to manage your energy and come back recharged.</div><span class="perk-tag">Wellbeing</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">🌸</span><div class="perk-t">Menstrual Leave</div><div class="perk-d">Because wellbeing isn't a perk — it's a right. No questions, no guilt, no hoops. Just support when you need it.</div><span class="perk-tag">Inclusion</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">🏥</span><div class="perk-t">Full Health Coverage</div><div class="perk-d">Medical, dental, vision, and mental health support included. Comprehensive coverage for you and your family.</div><span class="perk-tag">Health</span></div>
+      <div class="perk-card spotlight"><span class="perk-ico">🌍</span><div class="perk-t">Flexible Work</div><div class="perk-d">Hybrid and remote options across 10+ global offices. We care about what you ship, not where you sit.</div><span class="perk-tag">Flexibility</span></div>
+    </div>
+    <div class="sr d3" style="margin-top:40px;" id="indiaBenefitsRow">
+      <a href="#" class="btn btn-ghost" data-mag>View All India Benefits <span class="btn-icon">→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTZENS LIFE ══ -->
+<div class="section photo-section" id="life">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">The CTzen Life</div>
+    <h2 class="sec-title sr d1">Structured for growth.<br><span style="color:var(--orange)">Designed for life.</span></h2>
+    <p class="sec-body sr d2">Real people, real energy — from late-night hackathons in Mumbai to team offsites across the globe.</p>
+    <div class="photo-wall sr d3">
+      <div class="pw-item tall">
+        <div class="pw-img">
+          <div class="pw-badge">Mumbai HQ</div>
+          <div class="pw-overlay"><div class="pw-label">Office Culture</div><div class="pw-sub">Day in the life</div></div>
+          <div class="pw-count">📷 Add photo</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-img">
+          <div class="pw-badge">Annual Offsite</div>
+          <div class="pw-overlay"><div class="pw-label">Team Retreats</div><div class="pw-sub">Building bonds offline</div></div>
+          <div class="pw-count">📷 Add</div>
+        </div>
+      </div>
+      <div class="pw-item wide">
+        <div class="pw-img">
+          <div class="pw-badge">Hackathon 2024</div>
+          <div class="pw-overlay"><div class="pw-label">Innovation Days</div><div class="pw-sub">48hrs. Anything goes.</div></div>
+          <div class="pw-count">📷 Add photo</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-img">
+          <div class="pw-badge">D&I Summit</div>
+          <div class="pw-overlay"><div class="pw-label">Belonging Events</div><div class="pw-sub">Voices that matter</div></div>
+          <div class="pw-count">📷 Add</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-img">
+          <div class="pw-badge">CTzen Fest</div>
+          <div class="pw-overlay"><div class="pw-label">We Celebrate Hard</div><div class="pw-sub">Together, always</div></div>
+          <div class="pw-count">📷 Add</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-img">
+          <div class="pw-badge">Singapore</div>
+          <div class="pw-overlay"><div class="pw-label">Global Leadership</div><div class="pw-sub">APAC team meetup</div></div>
+          <div class="pw-count">📷 Add</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-img">
+          <div class="pw-badge">CSR Day</div>
+          <div class="pw-overlay"><div class="pw-label">Giving Back</div><div class="pw-sub">Community first</div></div>
+          <div class="pw-count">📷 Add</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BELONGING ══ -->
+<div class="belonging-band section" id="belonging">
+  <div class="wrap">
+    <div class="belonging-inner">
+      <div class="orbit-wrap sr">
+        <div class="orbit-ring or1"></div>
+        <div class="orbit-ring or2"></div>
+        <div class="orbit-ring or3"></div>
+        <div class="orbit-center">🌍</div>
+        <div class="orbit-planet" id="op1" style="background:var(--orange);width:38px;height:38px;border-radius:50%;position:absolute;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.4);">🇮🇳</div>
+        <div class="orbit-planet" id="op2" style="background:var(--violet);width:32px;height:32px;border-radius:50%;position:absolute;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.4);">🇺🇸</div>
+        <div class="orbit-planet" id="op3" style="background:var(--lime);width:28px;height:28px;border-radius:50%;position:absolute;display:flex;align-items:center;justify-content:center;font-size:10px;color:#000;box-shadow:0 4px 16px rgba(0,0,0,.4);">🇸🇬</div>
+      </div>
+      <div class="sr d1">
+        <div class="sec-eyebrow">Belonging at CleverTap</div>
+        <h2 class="sec-title" style="margin-bottom:24px">Where every voice<br><span style="color:var(--lime)">drives the work.</span></h2>
+        <div class="belonging-text">
+          <p>At CleverTap we are committed to promoting equality and cultivating a gender-inclusive environment, fostering innovation, boosting profitability, ensuring customer success, and enhancing overall employee satisfaction.</p>
+          <p>We strongly believe that a diverse workforce — bringing together individuals with different perspectives, backgrounds, and experiences — leads to more creative problem-solving and innovative ideas, ultimately driving business success.</p>
+        </div>
+        <div class="belonging-vision"><strong>Our Vision:</strong> To create a future where individuals from diverse backgrounds and experiences can succeed and build meaningful careers at CleverTap.</div>
+        <div class="dei-tags">
+          <span class="dei-tag">Gender Inclusive</span>
+          <span class="dei-tag">Equal Pay</span>
+          <span class="dei-tag">ERGs</span>
+          <span class="dei-tag">Accessibility</span>
+          <span class="dei-tag">Neurodiversity</span>
+          <span class="dei-tag">30+ Nationalities</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RATED BY OUR PEOPLE ══ -->
+<div class="section" id="rated">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">Rated by our people</div>
+    <h2 class="sec-title sr d1">We let the reviews<br><span style="color:var(--orange)">do the talking.</span></h2>
+    <div class="rated-grid sr d2">
+      <div>
+        <div class="gd-box">
+          <div class="gd-score">4.2</div>
+          <div class="gd-stars">★★★★☆</div>
+          <div class="gd-lbl">Glassdoor Rating</div>
+          <div class="gd-pills">
+            <span class="gd-pill">83% Recommend</span>
+            <span class="gd-pill">87% CEO Approval</span>
+            <span class="gd-pill">4.3 Culture</span>
+          </div>
+        </div>
+        <div class="g2-row" style="flex-direction:column;margin-top:16px;">
+          <div class="g2-badge"><div class="g2-ico">🏆</div><div><div class="g2-t">Leader — Marketing Analytics</div><div class="g2-s">G2 Summer 2024</div></div></div>
+          <div class="g2-badge"><div class="g2-ico">⭐</div><div><div class="g2-t">High Performer — Mobile Marketing</div><div class="g2-s">G2 Summer 2024</div></div></div>
+          <div class="g2-badge"><div class="g2-ico">🎖️</div><div><div class="g2-t">Momentum Leader — Customer Data</div><div class="g2-s">G2 Summer 2024</div></div></div>
+        </div>
+      </div>
+      <div class="quotes-col">
+        <div class="q-card spotlight">
+          <div class="q-mark">"</div>
+          <p class="q-text">The ownership you get here from day one is unlike anywhere I've worked. My ideas actually ship — and reach real users at scale. That's rare for a company at this size.</p>
+          <div class="q-author"><span>Senior Product Manager</span> · Mumbai · 2 years at CleverTap</div>
+        </div>
+        <div class="q-card spotlight">
+          <div class="q-mark">"</div>
+          <p class="q-text">CleverTap invests in your growth in a very real way. The learning budget isn't a talking point — I've used it three times this year alone. The mentorship here is genuinely world-class.</p>
+          <div class="q-author"><span>Staff Engineer</span> · Bangalore · 3.5 years at CleverTap</div>
+        </div>
+        <div class="q-card spotlight">
+          <div class="q-mark">"</div>
+          <p class="q-text">As a woman in a senior engineering role, I genuinely feel seen here. The inclusive culture isn't performative — it shows up in how decisions are made and who gets a seat at the table.</p>
+          <div class="q-author"><span>Engineering Manager</span> · Amsterdam · 2.5 years at CleverTap</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<div class="section" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="testi-stage">
+      <div class="testi-track">
+        <div class="testi-card active">
+          <span class="testi-qmark">"</span>
+          <p class="testi-quote">I joined CleverTap as an APM and have since shipped three major product lines that now serve Fortune 500 brands globally. The pace is intense — but so is the support system around you. Best decision of my career.</p>
+          <div class="testi-person">
+            <div class="testi-av"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="8" fill="#333"/><ellipse cx="20" cy="34" rx="13" ry="8" fill="#333"/></svg><div class="testi-av-add">+</div></div>
+            <div><div class="testi-name">Placeholder Name</div><div class="testi-role">Associate Product Manager · Mumbai</div><div class="testi-tenure">2 years at CleverTap</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-qmark">"</span>
+          <p class="testi-quote">Distributed systems at 17 billion events a day. It doesn't get more real than this. The engineering challenges here are genuinely hard — and the teammates around you make it exhilarating rather than exhausting.</p>
+          <div class="testi-person">
+            <div class="testi-av"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="8" fill="#333"/><ellipse cx="20" cy="34" rx="13" ry="8" fill="#333"/></svg><div class="testi-av-add">+</div></div>
+            <div><div class="testi-name">Placeholder Name</div><div class="testi-role">Staff Engineer · Bangalore</div><div class="testi-tenure">3 years at CleverTap</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-qmark">"</span>
+          <p class="testi-quote">Design is never an afterthought here. I have a real seat at the table, a real budget to execute, and leadership that genuinely values craft. My portfolio has grown more in 18 months here than in my previous four years combined.</p>
+          <div class="testi-person">
+            <div class="testi-av"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="8" fill="#333"/><ellipse cx="20" cy="34" rx="13" ry="8" fill="#333"/></svg><div class="testi-av-add">+</div></div>
+            <div><div class="testi-name">Placeholder Name</div><div class="testi-role">Senior Product Designer · Remote</div><div class="testi-tenure">1.5 years at CleverTap</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-qmark">"</span>
+          <p class="testi-quote">Closing enterprise deals in APAC for CleverTap is a different kind of sales. The product earns trust before I even get on a call. Fast cycles, credible leadership, big accounts. I've hit quota every quarter since joining.</p>
+          <div class="testi-person">
+            <div class="testi-av"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="8" fill="#333"/><ellipse cx="20" cy="34" rx="13" ry="8" fill="#333"/></svg><div class="testi-av-add">+</div></div>
+            <div><div class="testi-name">Placeholder Name</div><div class="testi-role">Enterprise Account Executive · Singapore</div><div class="testi-tenure">1 year at CleverTap</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <span class="testi-qmark">"</span>
+          <p class="testi-quote">Managing an engineering team across three time zones sounds daunting. CleverTap gave me the tools, the trust, and the flexibility to make it work brilliantly. I've grown more as a leader here than in my previous five years combined.</p>
+          <div class="testi-person">
+            <div class="testi-av"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="8" fill="#333"/><ellipse cx="20" cy="34" rx="13" ry="8" fill="#333"/></svg><div class="testi-av-add">+</div></div>
+            <div><div class="testi-name">Placeholder Name</div><div class="testi-role">Engineering Manager · Amsterdam</div><div class="testi-tenure">2.5 years at CleverTap</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-ctrls">
+        <div class="testi-dots" id="testiDots"></div>
+        <div class="testi-arrows">
+          <button class="tarrow" id="testiPrev">←</button>
+          <button class="tarrow" id="testiNext">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="testi-thumbs" id="testiThumbs"></div>
+  </div>
+</div>
+
+<!-- ══ LOCATIONS ══ -->
+<div class="loc-band section" id="locations">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">Our Locations</div>
+    <h2 class="sec-title sr d1">Where the magic<br><span style="color:var(--lime)">happens.</span></h2>
+    <p class="sec-body sr d2">From Mumbai to Mexico City — 10+ offices, one team, one mission.</p>
+    <div class="loc-grid sr d3">
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇮🇳 Mumbai</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇮🇳 Bangalore</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇮🇳 Delhi</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇺🇸 San Francisco</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇸🇬 Singapore</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇳🇱 Amsterdam</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇦🇪 Dubai</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇧🇷 São Paulo</span></div>
+      <div class="loc-chip"><div class="loc-dot"></div><span>🇲🇽 Mexico City</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="section" id="quiz">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">Quick Quiz</div>
+    <h2 class="sec-title sr d1">Two questions.<br>Find your <span style="color:var(--orange)">perfect fit.</span></h2>
+    <p class="sec-body sr d2">We'll match you to the team that vibes with how you actually think and work.</p>
+    <div class="quiz-wrap sr d3">
+      <div class="quiz-prog">
+        <div class="qpstep done" id="qstep1"></div>
+        <div class="qpstep" id="qstep2"></div>
+      </div>
+      <div id="q1Block">
+        <div class="quiz-title">What gets you out of bed in the morning?</div>
+        <div class="quiz-sub">Pick the one that resonates most.</div>
+        <div class="quiz-opts" id="q1opts">
+          <button class="q-opt" data-val="eng">Solving hard technical problems</button>
+          <button class="q-opt" data-val="design">Making things beautiful and intuitive</button>
+          <button class="q-opt" data-val="product">Defining what gets built and why</button>
+          <button class="q-opt" data-val="gtm">Connecting great products to people</button>
+          <button class="q-opt" data-val="data">Finding signals hidden in data</button>
+        </div>
+      </div>
+      <div id="q2Block" style="display:none">
+        <div class="quiz-title">How do you do your best work?</div>
+        <div class="quiz-sub">No wrong answer — we mean it.</div>
+        <div class="quiz-opts" id="q2opts">
+          <button class="q-opt" data-val="deep">Deep focus, long uninterrupted blocks</button>
+          <button class="q-opt" data-val="collab">Cross-functional, always in sync</button>
+          <button class="q-opt" data-val="fast">Fast iteration, bias for action</button>
+          <button class="q-opt" data-val="async">Async-first, document everything</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="qr-eyebrow">Your match ✦</div>
+        <div class="qr-role" id="qrRole">—</div>
+        <div class="qr-desc" id="qrDesc">—</div>
+        <a href="#roles" class="btn btn-lime" style="margin-top:20px;display:inline-flex" data-mag>See matching roles <span class="btn-icon">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROLES ══ -->
+<div class="section" id="roles" style="background:var(--card);border-top:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">Currently hiring</div>
+    <h2 class="sec-title sr d1">Find your <span style="color:var(--orange)">role.</span></h2>
+    <p class="sec-body sr d2">We're building the agentic future of customer engagement. Here's where you fit in.</p>
+    <div class="filter-bar sr d3" id="filterBar"></div>
+    <div class="roles-list" id="rolesList"></div>
+  </div>
+</div>
+
+<!-- ══ TALENT COMMUNITY ══ -->
+<div class="talent-band" id="talent">
+  <div style="position:relative;z-index:1">
+    <div class="sec-eyebrow sr" style="display:flex;justify-content:center">Not ready to apply?</div>
+    <h2 class="sec-title sr d1" style="font-size:clamp(34px,4vw,52px);max-width:560px;margin:0 auto 16px;text-align:center">Let's stay<br>in <span style="color:var(--lime)">touch.</span></h2>
+    <p class="sec-body sr d2" style="margin:0 auto;text-align:center">Be the first to know about new roles, events, and opportunities — matched to your ambitions.</p>
+    <div class="talent-form sr d3">
+      <input class="talent-input" type="email" placeholder="your@email.com" id="talentEmail">
+      <button class="btn btn-solid" data-mag id="talentBtn">Join Community <span class="btn-icon">→</span></button>
+    </div>
+    <p id="talentConfirm" style="text-align:center;margin-top:16px;color:var(--lime);font-size:14px;font-weight:700;display:none;">✓ You're in! We'll be in touch.</p>
+  </div>
+</div>
+
+<!-- ══ COMMUNITY ══ -->
+<div class="section" id="community">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">Beyond Brands. Into Communities.</div>
+    <h2 class="sec-title sr d1">The same focus on<br><span style="color:var(--lime)">meaningful engagement</span><br>in the communities we call home.</h2>
+    <div class="comm-grid">
+      <div class="comm-cards sr">
+        <div class="comm-card spotlight"><div class="comm-ico">🌱</div><div class="comm-t">Sustainability</div><div class="comm-d">CTzens lead programs to reduce our environmental footprint in every office we operate.</div></div>
+        <div class="comm-card spotlight"><div class="comm-ico">🎓</div><div class="comm-t">Tech Education</div><div class="comm-d">We mentor students and partner with universities to grow the next generation of builders.</div></div>
+        <div class="comm-card spotlight"><div class="comm-ico">🤲</div><div class="comm-t">CSR Days</div><div class="comm-d">Paid volunteer time for every CTzen — give back however you choose, however often you choose.</div></div>
+        <div class="comm-card spotlight"><div class="comm-ico">💡</div><div class="comm-t">Community Grants</div><div class="comm-d">CleverTap funds local initiatives proposed and championed by our own team members.</div></div>
+      </div>
+      <div class="sr d1">
+        <p style="font-size:17px;color:#888;line-height:1.82;margin-bottom:20px">Our mission goes beyond great software. The companies that thrive tomorrow are the ones investing in the communities they operate in today.</p>
+        <p style="font-size:14.5px;color:#555;line-height:1.75;margin-bottom:36px">From education drives in Mumbai to sustainability programs in Amsterdam — CTzens lead from the front on community impact. Because building a better product and a better world aren't separate goals.</p>
+        <a href="#" class="btn btn-ghost" data-mag>Read More <span class="btn-icon">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOW WE HIRE ══ -->
+<div class="section" id="process" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-eyebrow sr">How We Hire</div>
+    <h2 class="sec-title sr d1">Strong thinking, ownership,<br>and <span style="color:var(--lime)">alignment.</span></h2>
+    <p class="sec-body sr d2">Transparent, respectful, and built for mutual fit — not a test, a conversation.</p>
+    <div class="hire-steps sr d3">
+      <div class="hire-step">
+        <div class="hire-num-col"><div class="hire-num">1</div></div>
+        <div class="hire-content">
+          <div class="hire-title">Discovery Call</div>
+          <div class="hire-desc">Meet our Talent Advisors to discuss your goals, the role, and what success looks like at CleverTap. We mean it when we say this is a two-way conversation — bring your toughest questions.</div>
+        </div>
+      </div>
+      <div class="hire-step">
+        <div class="hire-num-col"><div class="hire-num">2</div></div>
+        <div class="hire-content">
+          <div class="hire-title">Core Interviews</div>
+          <div class="hire-desc">A series of focused conversations with your future teammates. We'll dig into your experience, explore our current challenges together, and understand how you actually approach your work.</div>
+        </div>
+      </div>
+      <div class="hire-step">
+        <div class="hire-num-col"><div class="hire-num">3</div></div>
+        <div class="hire-content">
+          <div class="hire-title">Skill Assessment</div>
+          <div class="hire-desc">A chance to show us your craft in action. Depending on the role — a technical task, a case study, or a role-specific exercise. We keep it focused, relevant, and respectful of your time.</div>
+        </div>
+      </div>
+      <div class="hire-step">
+        <div class="hire-num-col"><div class="hire-num">4</div></div>
+        <div class="hire-content">
+          <div class="hire-title">Culture & Values</div>
+          <div class="hire-desc">A conversation with HR about our policies, benefits, and life at CleverTap. No curveballs — just making sure we're genuinely aligned on what matters to both sides.</div>
+        </div>
+      </div>
+      <div class="hire-step">
+        <div class="hire-num-col"><div class="hire-num">5</div></div>
+        <div class="hire-content" style="padding-bottom:0">
+          <div class="hire-title">The Offer</div>
+          <div class="hire-desc">If there's strong mutual fit, we move fast. We'll extend a competitive offer and walk you through every detail — because the best candidates shouldn't be left waiting.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FINAL CTA ══ -->
+<div class="cta-band">
+  <div class="cta-glow"></div>
+  <div class="sec-eyebrow sr" style="display:flex;justify-content:center">Start your next chapter.</div>
+  <h2 class="sec-title sr d1" style="font-size:clamp(42px,5vw,74px);max-width:820px;margin:0 auto 18px;text-align:center">Find your niche in the<br><span style="color:var(--lime)">agentic era.</span></h2>
+  <p class="sec-body sr d2" style="text-align:center;margin:0 auto 48px">Built on data. Grounded in people. 550+ CTzens and counting — come build what's next.</p>
+  <div class="cta-btns sr d3">
+    <a href="#roles" class="btn btn-solid" style="padding:16px 40px;font-size:15px" data-mag>Explore Careers <span class="btn-icon">→</span></a>
+    <a href="#talent" class="btn btn-ghost" style="padding:16px 34px;font-size:15px" data-mag>Join Talent Community <span class="btn-icon">✉</span></a>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <svg viewBox="0 0 160 36" fill="none" style="height:18px;width:auto;opacity:0.35">
+      <path d="M19 2C10.7 2 4 8.7 4 17C4 25.3 10.7 32 19 32L19 28.5C12.7 28.5 7.5 23.3 7.5 17C7.5 10.7 12.7 5.5 19 5.5L19 2Z" fill="#E8423A"/>
+      <path d="M19 2L19 5.5C20.5 5.5 21.9 5.7 23.2 6.1L24.5 2.8C22.8 2.3 21 2 19 2Z" fill="#E8423A"/>
+      <path d="M19 32L19 28.5C20.5 28.5 21.9 28.3 23.2 27.9L24.5 31.2C22.8 31.7 21 32 19 32Z" fill="#E8423A"/>
+      <text x="34" y="25.5" font-family="'Bricolage Grotesque','Arial Black',sans-serif" font-weight="800" font-size="18.5" fill="#F2F2ED" letter-spacing="-0.2">CleverTap</text>
+    </svg>
+    <p>© 2025 CleverTap Inc. — Building the agentic future of customer engagement.</p>
+  </div>
+  <div class="f-links">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════
+   CURSOR
+══════════════════════════════════════ */
+const cur = document.getElementById('cur');
+const trail = document.getElementById('cur-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function loop(){ tx+=(mx-tx)*.1; ty+=(my-ty)*.1; trail.style.left=tx+'px'; trail.style.top=ty+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button,.perk-card,.hstat,.val-card,.loc-chip,.q-card,.hire-step,.role-row').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+/* ══════════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════════ */
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  prog.style.width = pct + '%';
+  // Nav shrink
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive:true });
+
+/* ══════════════════════════════════════
+   HERO CANVAS PARTICLE NETWORK
+══════════════════════════════════════ */
+(function(){
+  const c = document.getElementById('heroCanvas'), ctx = c.getContext('2d');
+  let W,H,pts=[];
+  const resize = () => { W=c.width=c.offsetWidth; H=c.height=c.offsetHeight; };
+  resize(); window.addEventListener('resize', ()=>{ resize(); init(); });
+  const cols = ['#FF4718','#D4FF00','#8B5CF6','#FF2D78','#00E5FF'];
+  const P = () => ({ x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.4+.4, vx:(Math.random()-.5)*.38, vy:(Math.random()-.5)*.38, col:cols[0|Math.random()*cols.length], a:Math.random()*.55+.12 });
+  const init = () => { pts=[]; for(let i=0;i<180;i++) pts.push(P()); };
+  init();
+  let hx=-999,hy=-999;
+  c.addEventListener('mousemove', e => { const r=c.getBoundingClientRect(); hx=e.clientX-r.left; hy=e.clientY-r.top; });
+  c.addEventListener('mouseleave', () => { hx=-999; hy=-999; });
+  const draw = () => {
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){ ctx.save(); ctx.globalAlpha=(1-d/120)*.09; ctx.strokeStyle='#fff'; ctx.lineWidth=.5; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); ctx.restore(); }
+      }
+    }
+    pts.forEach(p => {
+      const dx=p.x-hx, dy=p.y-hy, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<100){ p.x+=dx/d*2.2; p.y+=dy/d*2.2; }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      ctx.save(); ctx.globalAlpha=p.a; ctx.fillStyle=p.col; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  };
+  draw();
+})();
+
+/* ══════════════════════════════════════
+   TICKER
+══════════════════════════════════════ */
+const ticks = ['550+ CTzens','Agentic Era','9Bn+ Users','First Principles','Real Ownership','30+ Countries','17Bn Interactions Daily','Humble & Learning','Human at Scale','Global Team','36Bn Notifications','Competitive Equity','Zero Micromanagement','Built on Data'];
+document.getElementById('tickerInner').innerHTML = [...ticks,...ticks].map(t=>`<div class="tick-item"><span class="tick-sep">✦</span>${t}</div>`).join('');
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+const srObs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), { threshold:.1 });
+document.querySelectorAll('.sr').forEach(el => srObs.observe(el));
+
+/* ══════════════════════════════════════
+   ANIMATED COUNTERS
+══════════════════════════════════════ */
+const cntObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const tgt = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    let s = null;
+    const step = ts => {
+      if(!s) s=ts;
+      const p = Math.min((ts-s)/1600, 1);
+      const ease = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.round(ease*tgt) + suffix;
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = tgt + suffix;
+    };
+    requestAnimationFrame(step);
+    cntObs.unobserve(el);
+  });
+}, { threshold:.5 });
+document.querySelectorAll('.count-num').forEach(el => cntObs.observe(el));
+
+/* ══════════════════════════════════════
+   3D TILT
+══════════════════════════════════════ */
+document.querySelectorAll('[data-tilt]').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const {left,top,width,height} = c.getBoundingClientRect();
+    const rx = ((e.clientY-top)/height-.5)*14;
+    const ry = (-((e.clientX-left)/width-.5))*14;
+    c.style.transition = 'none';
+    c.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+  });
+  c.addEventListener('mouseleave', () => {
+    c.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)';
+    c.style.transform = 'perspective(700px) rotateX(0) rotateY(0) scale(1)';
+  });
+});
+
+/* ══════════════════════════════════════
+   MAGNETIC BUTTONS
+══════════════════════════════════════ */
+document.querySelectorAll('[data-mag]').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const {left,top,width,height} = btn.getBoundingClientRect();
+    btn.style.transition = 'none';
+    btn.style.transform = `translate(${(e.clientX-left-width/2)*.25}px,${(e.clientY-top-height/2)*.25}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)';
+    btn.style.transform = 'translate(0,0)';
+  });
+});
+
+/* ══════════════════════════════════════
+   SPOTLIGHT EFFECT ON CARDS
+══════════════════════════════════════ */
+document.querySelectorAll('.spotlight').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const {left,top} = el.getBoundingClientRect();
+    el.style.setProperty('--x', (e.clientX-left)+'px');
+    el.style.setProperty('--y', (e.clientY-top)+'px');
+  });
+});
+
+/* ══════════════════════════════════════
+   PILOTS ACRONYM HOVER SYNC
+══════════════════════════════════════ */
+document.querySelectorAll('.val-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    const idx = +card.dataset.valIdx;
+    document.querySelectorAll('.p-letter').forEach((l,i) => l.classList.toggle('active', i===idx));
+  });
+  card.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.p-letter').forEach(l => l.classList.remove('active'));
+    document.querySelector('.p-letter[data-idx="0"]').classList.add('active');
+  });
+});
+document.querySelectorAll('.p-letter').forEach(l => {
+  l.addEventListener('click', () => {
+    const idx = +l.dataset.idx;
+    document.querySelectorAll('.val-card')[idx].scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+
+/* ══════════════════════════════════════
+   ORBITING PLANETS ANIMATION
+══════════════════════════════════════ */
+(function(){
+  const cx=180, cy=180;
+  const planets = [
+    { el:document.getElementById('op1'), r:160, speed:0.0005, angle:0 },
+    { el:document.getElementById('op2'), r:115, speed:0.0009, angle:2.1 },
+    { el:document.getElementById('op3'), r:72, speed:0.0014, angle:4.4 },
+  ];
+  function animOrbit(ts){
+    planets.forEach(p => {
+      p.angle += p.speed * 16;
+      if(p.el){
+        const x = cx + p.r * Math.cos(p.angle) - 18;
+        const y = cy + p.r * Math.sin(p.angle) - 18;
+        p.el.style.left = x + 'px';
+        p.el.style.top = y + 'px';
+      }
+    });
+    requestAnimationFrame(animOrbit);
+  }
+  requestAnimationFrame(animOrbit);
+})();
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+(function(){
+  const cards = document.querySelectorAll('.testi-card');
+  const dotsEl = document.getElementById('testiDots');
+  const thumbsEl = document.getElementById('testiThumbs');
+  let current = 0;
+  let userInteracted = false;
+  const total = cards.length;
+  const people = [
+    {name:'Placeholder Name',role:'APM · Mumbai'},
+    {name:'Placeholder Name',role:'Staff Engineer · Bangalore'},
+    {name:'Placeholder Name',role:'Senior Designer · Remote'},
+    {name:'Placeholder Name',role:'Enterprise AE · Singapore'},
+    {name:'Placeholder Name',role:'Eng Manager · Amsterdam'},
+  ];
+
+  people.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'tdot' + (i===0?' on':'');
+    d.onclick = () => { userInteracted=true; go(i); };
+    dotsEl.appendChild(d);
+  });
+
+  people.forEach((p,i) => {
+    const t = document.createElement('div');
+    t.className = 'thumb-chip' + (i===0?' on':'');
+    t.innerHTML = `<div class="tchip-av"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="8" fill="#333"/><ellipse cx="20" cy="34" rx="13" ry="8" fill="#333"/></svg></div><div><div class="tchip-name">${p.name}</div><div class="tchip-role">${p.role}</div></div><div class="tchip-dot"></div>`;
+    t.onclick = () => { userInteracted=true; go(i); };
+    thumbsEl.appendChild(t);
+  });
+
+  function go(n){
+    cards[current].classList.remove('active');
+    document.querySelectorAll('.tdot')[current].classList.remove('on');
+    document.querySelectorAll('.thumb-chip')[current].classList.remove('on');
+    current = (n + total) % total;
+    cards[current].classList.add('active');
+    document.querySelectorAll('.tdot')[current].classList.add('on');
+    const chips = document.querySelectorAll('.thumb-chip');
+    chips[current].classList.add('on');
+    if(userInteracted) chips[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }
+
+  document.getElementById('testiPrev').onclick = () => { userInteracted=true; go(current-1); };
+  document.getElementById('testiNext').onclick = () => { userInteracted=true; go(current+1); };
+
+  let timer = setInterval(() => go(current+1), 6000);
+  document.querySelector('.testi-stage').addEventListener('mouseenter', () => clearInterval(timer));
+  document.querySelector('.testi-stage').addEventListener('mouseleave', () => { timer = setInterval(() => go(current+1), 6000); });
+
+  let startX = 0;
+  document.querySelector('.testi-track').addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  document.querySelector('.testi-track').addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if(Math.abs(diff) > 40) { userInteracted=true; go(current + (diff>0 ? 1 : -1)); }
+  });
+})();
+
+/* ══════════════════════════════════════
+   ROLES
+══════════════════════════════════════ */
+const rolesData = [
+  {title:'Senior Backend Engineer — Data Platform',dept:'Engineering',loc:'Mumbai / Remote',type:'Full-time',cat:'eng'},
+  {title:'Staff Frontend Engineer — Dashboard',dept:'Engineering',loc:'Bangalore / Hybrid',type:'Full-time',cat:'eng'},
+  {title:'ML Engineer — AI Personalization',dept:'Engineering',loc:'Remote',type:'Full-time',cat:'eng'},
+  {title:'iOS Engineer — Mobile SDK',dept:'Engineering',loc:'Remote / Mumbai',type:'Full-time',cat:'eng'},
+  {title:'Product Manager — AI Features',dept:'Product',loc:'Mumbai / San Francisco',type:'Full-time',cat:'product'},
+  {title:'Associate Product Manager',dept:'Product',loc:'Mumbai',type:'Full-time',cat:'product'},
+  {title:'Senior Product Designer',dept:'Design',loc:'Remote-first',type:'Full-time',cat:'design'},
+  {title:'Brand & Motion Designer',dept:'Design',loc:'Mumbai / Bangalore',type:'Full-time',cat:'design'},
+  {title:'Enterprise Account Executive — APAC',dept:'Sales',loc:'Singapore',type:'Full-time',cat:'gtm'},
+  {title:'Growth Marketing Manager',dept:'Marketing',loc:'Remote',type:'Full-time',cat:'gtm'},
+  {title:'Data Analyst — Customer Insights',dept:'Data',loc:'Mumbai / Hybrid',type:'Full-time',cat:'data'},
+  {title:'Analytics Engineer',dept:'Data',loc:'Remote',type:'Full-time',cat:'data'},
+];
+const filters = [{l:'All',v:'all'},{l:'Engineering',v:'eng'},{l:'Product',v:'product'},{l:'Design',v:'design'},{l:'GTM',v:'gtm'},{l:'Data',v:'data'}];
+const fb = document.getElementById('filterBar');
+filters.forEach(f => {
+  const btn = document.createElement('button');
+  btn.className = 'f-btn' + (f.v==='all'?' on':'');
+  btn.textContent = f.l;
+  btn.onclick = () => { document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); renderRoles(f.v); };
+  fb.appendChild(btn);
+});
+function renderRoles(filter){
+  const list = document.getElementById('rolesList');
+  const data = filter==='all' ? rolesData : rolesData.filter(r=>r.cat===filter);
+  list.innerHTML = data.map((r,i) => `<a href="#" class="role-row" style="animation-delay:${i*.04}s"><div><div class="role-t">${r.title}</div><div class="role-chips"><span class="chip chip-dept">${r.dept}</span><span class="chip chip-loc">📍 ${r.loc}</span><span class="chip chip-type">${r.type}</span></div></div><div class="role-arr">→</div></a>`).join('');
+}
+renderRoles('all');
+
+/* ══════════════════════════════════════
+   QUIZ
+══════════════════════════════════════ */
+const matchMap = {
+  eng: {role:'Engineering Team',desc:'You\'ll tackle distributed systems at 17Bn+ events/day and write code that reaches billions of real users — fast.'},
+  design: {role:'Design Team',desc:'You\'ll define the visual language of a global platform used by Fortune 500 brands — and have full creative ownership.'},
+  product: {role:'Product Team',desc:'You\'ll own the roadmap for features that power the world\'s most sophisticated customer engagement platform.'},
+  gtm: {role:'GTM / Sales & Marketing',desc:'You\'ll connect a world-class product to global enterprise brands and build pipeline that actually closes.'},
+  data: {role:'Data & Analytics Team',desc:'You\'ll mine signal from billions of events daily and build the models that power personalization at scale.'},
+};
+let q1val = null;
+document.querySelectorAll('#q1opts .q-opt').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#q1opts .q-opt').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected'); q1val = btn.dataset.val;
+    document.getElementById('qstep1').style.background = 'var(--lime)';
+    document.getElementById('qstep2').style.background = 'var(--orange)';
+    setTimeout(() => { document.getElementById('q1Block').style.display='none'; document.getElementById('q2Block').style.display='block'; }, 280);
+  };
+});
+document.querySelectorAll('#q2opts .q-opt').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#q2opts .q-opt').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const m = matchMap[q1val] || matchMap['eng'];
+    document.getElementById('qrRole').textContent = m.role;
+    document.getElementById('qrDesc').textContent = m.desc;
+    document.getElementById('q2Block').style.display = 'none';
+    document.getElementById('quizResult').classList.add('show');
+  };
+});
+
+/* ══════════════════════════════════════
+   TALENT COMMUNITY FORM
+══════════════════════════════════════ */
+document.getElementById('talentBtn').addEventListener('click', () => {
+  const email = document.getElementById('talentEmail').value;
+  if(email && email.includes('@')){
+    document.querySelector('.talent-form').style.display = 'none';
+    document.getElementById('talentConfirm').style.display = 'block';
+  } else {
+    document.getElementById('talentEmail').style.borderColor = 'rgba(255,71,24,.6)';
+    setTimeout(() => { document.getElementById('talentEmail').style.borderColor = ''; }, 2000);
+  }
+});
+
+/* ══════════════════════════════════════
+   INDIA-ONLY BENEFITS CTA
+══════════════════════════════════════ */
+(function(){
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const isIndia = tz.includes('Calcutta') || tz.includes('Kolkata');
+  const row = document.getElementById('indiaBenefitsRow');
+  if(row && !isIndia) row.style.display = 'none';
+})();
+</script>
+</body>
+</html>
